@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sportsurge.golf/sitemap.xml
+Sitemap: https://sportsurge.fan/sitemap.xml

@@ -1,4 +1,18 @@
-const apiURL = "https://api.reedstreams.link/api/matches/all";
+const API_BASES = ["https://reedstreams.pk", "https://reedstreams.st"];
+
+async function fetchMatches() {
+  for (const base of API_BASES) {
+    try {
+      const res = await fetch(`${base}/api/matches/all`, { cache: "no-store" });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (Array.isArray(data)) return data;
+    } catch (e) {
+      console.warn(`Schedule API unavailable: ${base}`, e);
+    }
+  }
+  throw new Error("All schedule API domains failed");
+}
 const matchesBody = document.getElementById("matches-body");
 const matchesTable = document.getElementById("matches-table");
 const loadingDiv = document.getElementById("loading");
@@ -63,8 +77,7 @@ function getCategoryName(category) {
   };
   return names[category] || category;
 }
-fetch(apiURL)
-  .then(res => res.json())
+fetchMatches()
   .then(matches => {
     let allMatches = [];
     let liveCount = 0;

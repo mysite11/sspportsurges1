@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sportsurge.company/sitemap.xml
+Sitemap: https://sportsurge.beauty/sitemap.xml
